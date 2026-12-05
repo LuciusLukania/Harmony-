@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Trening harmonii diatonicznej, interwałów i słuchu funkcyjnego dla gitarzystów.">
 <meta name="theme-color" content="#14252b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Harmony Lab"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Harmony Lab 0.1</title>
+<title>Harmony Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -162,7 +162,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-<div class="brand"><h1>Harmony Lab<small>0.1</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+<div class="brand"><h1>Harmony Lab<small id="ver">0.6</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
 <nav aria-label="Moduły"><a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/></svg><span class="l">Diatonika</span><span class="s">Diatonika</span></a><a href="#interwaly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8 15.5 16 8.5"/></svg><span class="l">Interwały</span><span class="s">Interwały</span></a><a href="#sluch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/></svg><span class="l">Słuch</span><span class="s">Słuch</span></a><a href="#stopnie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><span class="l">Stopnie</span><span class="s">Stopnie</span></a><a href="#samouczek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span class="l">Samouczek</span><span class="s">Nauka</span></a><a href="#statystyki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M10 19V5M15 19v-6M20 19V9"/></svg><span class="l">Statystyki</span><span class="s">Wyniki</span></a></nav>
 </div><div class="frets"></div></header>
 <main class="wrap">
@@ -181,10 +181,11 @@ dialog.sheet::backdrop{background:var(--scrim)}
 <div class="sgrp"><span>Brzmienie</span><div class="chips" id="g-snd"></div></div>
 <div class="sgrp"><span>Zapis interwałów</span><div class="chips" id="g-nota"></div></div>
 <div class="sgrp"><span>Po dobrej odpowiedzi</span><div class="chips" id="g-auto"></div></div>
-<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p></section>
+<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6</span></p></section>
 </div></dialog>
 <script>
 {
+const VER='0.6';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
 const $=s=>document.querySelector(s);
 const ICON='<svg class="ico" viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
 const L='CDEFGAB',BASE=[0,2,4,5,7,9,11],ACC={'-2':'♭♭','-1':'♭','0':'','1':'♯','2':'♯♯'};
@@ -465,5 +466,5 @@ applyTheme();
 addEventListener('hashchange',route);route();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v='+encodeURIComponent(document.getElementById('ver').textContent)).catch(()=>{}))</script>
 </body></html>

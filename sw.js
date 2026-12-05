@@ -1,5 +1,6 @@
-// Harmony Lab — offline cache. Zmień VERSION przy każdej aktualizacji plików.
-const VERSION = 'hl-v6';
+// Harmony Lab: cache offline. Wersja pochodzi z adresu rejestracji (sw.js?v=<VER z index.html>),
+// więc przy wydaniu wystarczy zmienić VER w index.html.
+const VERSION = 'hl-' + (new URL(self.location).searchParams.get('v') || 'dev');
 const CORE = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

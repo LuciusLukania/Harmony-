@@ -15,7 +15,7 @@ Trening harmonii diatonicznej, interwałów i słuchu funkcyjnego. Jedna strona 
 
 ## Aktualizacja
 
-Podmień `index.html` i zmień `VERSION` w `sw.js` (np. `hl-v2`), żeby telefony pobrały nową wersję.
+Podmień `index.html` i podnieś stałą `VER` na początku skryptu (np. `0.7`). Service worker bierze wersję z adresu rejestracji (`sw.js?v=0.7`), więc telefony same pobiorą nową wersję. Opis zmian dopisz w `CHANGELOG.md`.
 
 ## Dane
 
