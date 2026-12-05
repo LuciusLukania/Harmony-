@@ -93,7 +93,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:var(--r-ctl);b
 .ibtn svg,.btn svg{width:20px;height:20px}
 .mini{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:0 12px;cursor:pointer;font-size:14px;display:inline-flex;gap:8px;align-items:center;transition:transform .1s var(--ease)}
 .ico{width:12px;height:12px;fill:currentColor}
-.fb{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.fb:empty{display:none}
+.fb{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:var(--sunk)}.fb:empty{display:none}.fb>p:first-child{margin-top:0}
 .fb p{margin:8px 0;max-width:68ch}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
@@ -128,6 +128,8 @@ dialog.sheet{border:0;padding:0;background:var(--card);color:var(--ink);border-r
 dialog.sheet::backdrop{background:var(--scrim)}
 .sheet-in{padding:20px;display:grid;gap:20px;overflow:auto;max-height:inherit}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.sheet-h h2{margin:0;font-size:28px}
+.ssec{display:grid;gap:16px}.ssec+.ssec{padding-top:20px;border-top:1px solid var(--line)}.ssec h3{margin:0;font-size:17px}.ssec[hidden],.setb[hidden]{display:none}
+.sheet .setb{padding:0;gap:16px}.sheet .grp{grid-template-columns:1fr;gap:8px}
 .sgrp{display:grid;gap:8px}.sgrp>span{font-size:14px;color:var(--mut)}
 @media(max-width:700px){
  :root{--nav-h:64px}
@@ -144,13 +146,13 @@ dialog.sheet::backdrop{background:var(--scrim)}
  details.set{margin-bottom:8px}details.set summary{padding:8px 12px;font-size:14px}details.set summary span{font-size:13px}
  .chips{gap:4px}.chip{padding:8px;font-size:14px}.grp{grid-template-columns:1fr;gap:4px}
  .quiz .card{padding:16px 12px 12px;border-radius:12px}
- .quiz .stage{min-height:calc(100dvh - 160px - var(--nav-h) - env(safe-area-inset-bottom))}
+ .quiz .stage{min-height:calc(100dvh - 108px - var(--nav-h) - env(safe-area-inset-bottom))}
  .big{font-size:32px;margin:8px 0 4px}.prompt{font-size:15px;margin:0 0 16px}
  .opts{margin-top:auto;gap:8px}.opt{min-height:56px;font-size:19px;padding:4px}
  .opts.many{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.many .opt{min-height:64px;font-size:20px}
  .act{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:2;margin:12px -12px -12px;padding:8px 12px;height:72px;min-height:0;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
  .act .msg{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act .msg b{font-size:22px}
- .fb{margin-top:16px}.fb p{font-size:15px}.strip{margin:8px 0}
+ .fb{margin:0 0 12px;padding:12px}.fb p{font-size:15px}.strip{margin:8px 0}
  main>.note{display:none}
  .cell{padding:4px 2px}.cell b{font-size:15px}.cell span{font-size:10.5px}
  table{font-size:13px}th,td{padding:8px}
@@ -162,20 +164,22 @@ dialog.sheet::backdrop{background:var(--scrim)}
 <nav aria-label="Moduły"><a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/></svg><span class="l">Diatonika</span><span class="s">Diatonika</span></a><a href="#interwaly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8 15.5 16 8.5"/></svg><span class="l">Interwały</span><span class="s">Interwały</span></a><a href="#sluch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/></svg><span class="l">Słuch</span><span class="s">Słuch</span></a><a href="#stopnie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><span class="l">Stopnie</span><span class="s">Stopnie</span></a><a href="#samouczek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span class="l">Samouczek</span><span class="s">Nauka</span></a><a href="#statystyki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M10 19V5M15 19v-6M20 19V9"/></svg><span class="l">Statystyki</span><span class="s">Wyniki</span></a></nav>
 </div><div class="frets"></div></header>
 <main class="wrap">
-<section class="quiz" id="v-trening"><details class="set"><summary>Ustawienia <span id="sum-dia"></span></summary><div class="setb" id="set-dia"></div></details><div class="card" id="q-dia"></div></section>
-<section class="quiz" id="v-interwaly" hidden><details class="set"><summary>Ustawienia <span id="sum-int"></span></summary><div class="setb" id="set-int"></div></details><div class="card" id="q-int"></div></section>
-<section class="quiz" id="v-sluch" hidden><details class="set"><summary>Ustawienia <span id="sum-ear"></span></summary><div class="setb" id="set-ear"></div></details><div class="card" id="q-ear"></div><p class="note">Skojarzenia to rusztowanie, celem jest rozpoznawanie samego brzmienia. Własne skojarzenia dodasz w Samouczku, w sekcji Interwały.</p></section>
-<section class="quiz" id="v-stopnie" hidden><details class="set"><summary>Ustawienia <span id="sum-fun"></span></summary><div class="setb" id="set-fun"></div></details><div class="card" id="q-fun"></div><p class="note">Słuch funkcyjny: kadencja ustawia tonację, potem słyszysz jeden dźwięk. Nie licz odległości od poprzedniego dźwięku, poczuj, gdzie ten dźwięk „siedzi” względem toniki i dokąd ciągnie. Po odpowiedzi odtwórz rozwiązanie do toniki.</p></section>
+<section class="quiz" id="v-trening"><div class="card" id="q-dia"></div></section>
+<section class="quiz" id="v-interwaly" hidden><div class="card" id="q-int"></div></section>
+<section class="quiz" id="v-sluch" hidden><div class="card" id="q-ear"></div><p class="note">Skojarzenia to rusztowanie, celem jest rozpoznawanie samego brzmienia. Własne skojarzenia dodasz w Samouczku, w sekcji Interwały.</p></section>
+<section class="quiz" id="v-stopnie" hidden><div class="card" id="q-fun"></div><p class="note">Słuch funkcyjny: kadencja ustawia tonację, potem słyszysz jeden dźwięk. Nie licz odległości od poprzedniego dźwięku, poczuj, gdzie ten dźwięk „siedzi” względem toniki i dokąd ciągnie. Po odpowiedzi odtwórz rozwiązanie do toniki.</p></section>
 <section id="v-samouczek" hidden class="doc"></section>
 <section id="v-statystyki" hidden></section>
 <p class="note">Notacja literowa anglosaska (B = h, B♭ = b). Klawisze: cyfry wybierają odpowiedź, Enter przechodzi dalej, R odtwarza ponownie.</p>
 </main>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-t"><div class="sheet-in">
 <div class="sheet-h"><h2 id="sheet-t">Ustawienia</h2><button class="ibtn" data-close aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<section class="ssec" id="sheet-mod"><h3 id="sheet-mod-t">To ćwiczenie</h3><div class="setb" id="set-dia" data-m="dia"></div><div class="setb" id="set-int" data-m="int"></div><div class="setb" id="set-ear" data-m="ear"></div><div class="setb" id="set-fun" data-m="fun"></div></section>
+<section class="ssec"><h3>Aplikacja</h3>
 <div class="sgrp"><span>Brzmienie</span><div class="chips" id="g-snd"></div></div>
 <div class="sgrp"><span>Zapis interwałów</span><div class="chips" id="g-nota"></div></div>
 <div class="sgrp"><span>Po dobrej odpowiedzi</span><div class="chips" id="g-auto"></div></div>
-<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div>
+<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div></section>
 </div></dialog>
 <script>
 {
@@ -226,7 +230,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- stan ---------- */
 const SK='harmonylab-v01',blank=()=>({n:0,ok:0,st:0,best:0,ms:0});
 let S=null;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-if(!S||!S.m)S={m:{dia:blank(),int:blank(),ear:blank()},it:{},c:{}};S.own=S.own||{};S.g=Object.assign({snd:'piano',nota:'deg',auto:'1'},S.g);S.m.fun=S.m.fun||blank();
+if(!S||!S.m)S={m:{dia:blank(),int:blank(),ear:blank()},it:{},c:{}};S.own=S.own||{};S.g=Object.assign({snd:'piano',nota:'deg',auto:'1'},S.g);['dia','int','ear','fun'].forEach(k=>S.m[k]=S.m[k]||blank());S.it=S.it||{};S.c=S.c||{};
 const DEF={dia:{mode:'maj',key:'rand',ms:'6',mf:'6',types:['degNote','noteDeg','degChord','chordDeg','func'],sev:'mix'},int:{dirs:['up','down','name'],ext:'0'},ear:{modes:['asc','desc','harm'],set:EAR.map(e=>String(e[0]))},fun:{mode:'maj',ctx:'cad',kc:'each',set:['0','2','4','5','7','9','11']}};
 const C={};for(const m in DEF)C[m]=Object.assign({},DEF[m],S.c&&S.c[m]);
 const save=()=>{S.c=C;try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
@@ -325,7 +329,7 @@ const GEN={dia:gDia,int:gInt,ear:gEar,fun:gFun},Q={};
 const actPre=q=>q.ear?`<button class="btn wide" data-replay>${PLAY}Odtwórz<span class="kc">R</span></button>`:`<span class="msg">Wybierz odpowiedź</span>`;
 const plain=h=>{const t=document.createElement('div');t.innerHTML=h;t.querySelectorAll('svg,.k').forEach(x=>x.remove());t.querySelectorAll('small').forEach(x=>x.prepend(', '));return t.textContent.trim()};
 function ask(mod,auto){clearTimeout(AT);const q=Q[mod]=GEN[mod]();q.done=0;q.t0=performance.now();const el=$('#q-'+mod);
-el.innerHTML=`<div class="stage"><div class="ctx">${q.ctx}${trail(mod)}</div><h2 class="big">${q.big}</h2><p class="prompt">${q.prompt}</p><div class="opts${q.many?' many':''}">${q.opts.map((o,i)=>`<button class="opt" data-a="${i}">${i<9?`<span class="k">${i+1}</span>`:''}${o}</button>`).join('')}</div><div class="act">${actPre(q)}</div></div><div class="fb" aria-live="polite"></div>`;
+el.innerHTML=`<div class="stage"><div class="ctx">${q.ctx}${trail(mod)}</div><h2 class="big">${q.big}</h2><p class="prompt">${q.prompt}</p><div class="fb" aria-live="polite"></div><div class="opts${q.many?' many':''}">${q.opts.map((o,i)=>`<button class="opt" data-a="${i}">${i<9?`<span class="k">${i+1}</span>`:''}${o}</button>`).join('')}</div><div class="act">${actPre(q)}</div></div>`;
 if(q.ear&&auto){q.play();q.played=1;q.t0=performance.now()}}
 function answer(mod,i){const q=Q[mod];if(!q||q.done||i>=q.opts.length)return;q.done=1;const ok=i===q.c;record(mod,q.item,ok,performance.now()-q.t0);const tr=$(`#q-${mod} .trail`);if(tr)tr.outerHTML=trail(mod);
 document.querySelectorAll(`#q-${mod} .opt`).forEach((b,j)=>b.classList.add(j===q.c?'ok':j===i?'no':'dim'));
@@ -342,12 +346,12 @@ int:[{f:'dirs',l:'Kierunek',m:1,o:[['up','dźwięk w górę'],['down','dźwięk 
 fun:[{f:'mode',l:'Tryb',o:[['maj','dur'],['min','moll']]},{f:'ctx',l:'Kontekst',o:[['cad','I–IV–V–I'],['iiVI','ii–V–I'],['vamp','vamp na tonice']]},{f:'kc',l:'Tonacja',o:[['each','zmieniaj co pytanie'],['keep','stała przez serię']]},{f:'set',l:'Stopnie',m:1,o:FD.map((d,i)=>[String(i),d[0]])}],
 ear:[{f:'modes',l:'Sposób',m:1,o:[['asc','wstępujące'],['desc','zstępujące'],['harm','harmoniczne']]},{f:'set',l:'Interwały',m:1,o:EAR.map(e=>[String(e[0]),e[1]])}]};
 function setUI(mod){$('#set-'+mod).innerHTML=SET[mod].map(g=>{if(g.sel){const ks=C.dia.mode==='maj'?MAJ:MIN;return `<label class="grp"><span>${g.l}</span><select data-cfg="dia.key"><option value="rand">losowa w limicie znaków (${keyPool(C.dia.mode,C.dia.ms,C.dia.mf).length})</option>${ks.map(k=>`<option value="${k}"${C.dia.key===k?' selected':''}>${key(k,C.dia.mode).label}</option>`).join('')}</select></label>`}
-return `<div class="grp"><span>${g.l}</span><div class="chips">${g.o.map(([v,t])=>`<button class="chip" aria-pressed="${g.m?C[mod][g.f].includes(v):C[mod][g.f]===v}" data-cfg="${mod}.${g.f}" data-v="${v}"${g.m?' data-m="1"':''}>${t}</button>`).join('')}</div></div>`}).join('')
-+(mod==='fun'?`<div class="grp"><span>Presety</span><div class="chips"><button class="chip" data-fpre="0,4,7">1 3 5</button><button class="chip" data-fpre="0,3,7">1 ♭3 5</button><button class="chip" data-fpre="scale">skala trybu</button><button class="chip" data-fpre="${FD.map((d,i)=>i)}">wszystkie 12</button></div></div>`:'')+(mod==='ear'?`<div class="grp"><span>Presety</span><div class="chips"><button class="chip" data-pre="3,4,5,7,12">start: 3m 3w 4 5 8</button><button class="chip" data-pre="1,2,3,4,5,6,7">do kwinty</button><button class="chip" data-pre="${EAR.map(e=>e[0])}">wszystkie</button></div></div>`:'');
+return `<div class="grp"><span>${g.l}</span><div class="chips">${g.o.map(([v,t])=>`<button class="chip" aria-pressed="${g.m?C[mod][g.f].includes(v):C[mod][g.f]===v}" data-cfg="${mod}.${g.f}" data-v="${v}"${g.m?' data-m="1"':''}>${mod==='ear'&&g.f==='set'&&S.g.nota==='deg'?DEGS[v]:t}</button>`).join('')}</div></div>`}).join('')
++(mod==='fun'?`<div class="grp"><span>Presety</span><div class="chips"><button class="chip" data-fpre="0,4,7">1 3 5</button><button class="chip" data-fpre="0,3,7">1 ♭3 5</button><button class="chip" data-fpre="scale">skala trybu</button><button class="chip" data-fpre="${FD.map((d,i)=>i)}">wszystkie 12</button></div></div>`:'')+(mod==='ear'?`<div class="grp"><span>Presety</span><div class="chips"><button class="chip" data-pre="3,4,5,7,12">start: ${S.g.nota==='deg'?'♭3 3 4 5 8':'3m 3w 4 5 8'}</button><button class="chip" data-pre="1,2,3,4,5,6,7">do kwinty</button><button class="chip" data-pre="${EAR.map(e=>e[0])}">wszystkie</button></div></div>`:'');
 const sm={dia:()=>{const n=C.dia.types.length;const lim=C.dia.ms==='6'&&C.dia.mf==='6'?'losowe tonacje':`do ${C.dia.ms}♯ i ${C.dia.mf}♭`;return `${C.dia.key==='rand'?lim:key(C.dia.key,C.dia.mode).label}, ${C.dia.mode==='maj'?'dur':'moll'}, ${n} ${pl(n,'typ pytań','typy pytań','typów pytań')}`},
 int:()=>{const n=C.int.dirs.length;return `${n} ${pl(n,'kierunek','kierunki','kierunków')}, ${C.int.ext==='1'?'rozszerzony':'podstawowy'} zakres`},
 ear:()=>{const n=C.ear.modes.length,m=C.ear.set.length;return `${n} ${pl(n,'sposób','sposoby','sposobów')}, ${m} ${pl(m,'interwał','interwały','interwałów')}`},
-fun:()=>{const n=C.fun.set.length;return `${C.fun.mode==='maj'?'dur':'moll'}, ${n} ${pl(n,'stopień','stopnie','stopni')}, ${C.fun.kc==='each'?'zmienna':'stała'} tonacja`}};$('#sum-'+mod).textContent=sm[mod]()}
+fun:()=>{const n=C.fun.set.length;return `${C.fun.mode==='maj'?'dur':'moll'}, ${n} ${pl(n,'stopień','stopnie','stopni')}, ${C.fun.kc==='each'?'zmienna':'stała'} tonacja`}};{const e=$('#sum-'+mod);if(e)e.textContent=sm[mod]()}}
 function setCfg(mod,f,v,multi){if(multi){const a=C[mod][f];const i=a.indexOf(v);if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(v)}else C[mod][f]=v;
 if(mod==='dia'&&f==='mode'&&!(v==='maj'?MAJ:MIN).includes(C.dia.key))C.dia.key='rand';save();setUI(mod);ask(mod)}
 
@@ -433,12 +437,12 @@ new MutationObserver(()=>{if(!lock&&S.theme&&S.theme!=='auto'&&R.getAttribute('d
 const GS={snd:[['piano','pianino'],['guitar','gitara'],['rhodes','Rhodes'],['organ','organy'],['sine','sinus']],nota:[['deg','♭3, ♭7 (stopnie)'],['pl','3m, 7m (polski)']],auto:[['1','od razu dalej'],['0','czekaj na Dalej']],theme:[['auto','auto'],['light','jasny'],['dark','ciemny']]};
 const SH=$('#sheet');
 function sheetUI(){for(const k in GS){const v0=k==='theme'?(S.theme||'auto'):S.g[k];$('#g-'+k).innerHTML=GS[k].map(([v,t])=>`<button class="chip" data-g="${k}" data-v="${v}" aria-pressed="${v0===v}">${t}</button>`).join('')}}
-document.addEventListener('click',e=>{if(e.target.closest('#gear')){sheetUI();SH.showModal();return}
+document.addEventListener('click',e=>{if(e.target.closest('#gear')){sheetUI();const m=VIEWS[cur()],MN={dia:'Diatonika',int:'Interwały',ear:'Słuch',fun:'Stopnie'};$('#sheet-mod').hidden=!m;if(m){$('#sheet-mod-t').textContent='To ćwiczenie: '+MN[m];document.querySelectorAll('#sheet-mod .setb').forEach(x=>x.hidden=x.dataset.m!==m);SH.style.setProperty('--acc',`var(--acc-${m})`)}SH.showModal();return}
 if(e.target===SH||e.target.closest('[data-close]')){SH.close();return}
 const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g,v=b.dataset.v;
 if(k==='theme'){S.theme=v;applyTheme()}else S.g[k]=v;save();sheetUI();
 if(k==='snd'){const T=now();[60,64,67,72].forEach((m,i)=>tone(m,T+i*.2,1.2))}
-if(k==='nota')Object.keys(Q).forEach(m=>{if(Q[m]&&!Q[m].done)ask(m)})});
+if(k==='nota'){setUI('ear');Object.keys(Q).forEach(m=>{if(Q[m]&&!Q[m].done)ask(m)})}});
 applyTheme();
 addEventListener('hashchange',route);route();
 }
