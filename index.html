@@ -230,10 +230,10 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- stan ---------- */
 const SK='harmonylab-v01',blank=()=>({n:0,ok:0,st:0,best:0,ms:0});
 let S=null;try{S=JSON.parse(localStorage.getItem(SK))}catch(e){}
-if(!S||!S.m)S={m:{dia:blank(),int:blank(),ear:blank()},it:{},c:{}};S.own=S.own||{};S.g=Object.assign({snd:'piano',nota:'deg',auto:'1'},S.g);['dia','int','ear','fun'].forEach(k=>S.m[k]=S.m[k]||blank());S.it=S.it||{};S.c=S.c||{};
+if(!S||!S.m)S={m:{dia:blank(),int:blank(),ear:blank()},it:{},c:{}};S.own=S.own||{};S.g=Object.assign({snd:'piano',nota:'deg',auto:'0'},S.g);if(!S.g.v3){S.g.auto='0';S.g.v3=1}['dia','int','ear','fun'].forEach(k=>S.m[k]=S.m[k]||blank());S.it=S.it||{};S.c=S.c||{};
 const DEF={dia:{mode:'maj',key:'rand',ms:'6',mf:'6',types:['degNote','noteDeg','degChord','chordDeg','func'],sev:'mix'},int:{dirs:['up','down','name'],ext:'0'},ear:{modes:['asc','desc','harm'],set:EAR.map(e=>String(e[0]))},fun:{mode:'maj',ctx:'cad',kc:'each',set:['0','2','4','5','7','9','11']}};
 const C={};for(const m in DEF)C[m]=Object.assign({},DEF[m],S.c&&S.c[m]);
-const save=()=>{S.c=C;try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.c=C;try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};save();
 const accOf=k=>{const v=S.it[k];return v&&v[0]>=2?v[1]/v[0]:null};
 const wpick=(arr,kf)=>{const w=arr.map(x=>{const a=accOf(kf(x));return a==null?1.3:.35+2.2*(1-a)});let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[arr.length-1]};
 function record(mod,item,ok,ms){const m=S.m[mod];m.last=(m.last||[]).concat(ok?1:0).slice(-10);m.n++;if(ok){m.ok++;m.st++;m.best=Math.max(m.best,m.st)}else m.st=0;m.ms+=Math.min(ms,60000);const v=S.it[mod+'|'+item]||(S.it[mod+'|'+item]=[0,0]);v[0]++;if(ok)v[1]++;save();pill()}
