@@ -163,7 +163,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-<div class="brand"><h1>Harmony Lab<small id="ver">0.6.2</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+<div class="brand"><h1>Harmony Lab<small id="ver">0.6.4</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
 <nav aria-label="Moduły"><a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/></svg><span class="l">Diatonika</span><span class="s">Diatonika</span></a><a href="#interwaly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8 15.5 16 8.5"/></svg><span class="l">Interwały</span><span class="s">Interwały</span></a><a href="#sluch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/></svg><span class="l">Słuch</span><span class="s">Słuch</span></a><a href="#stopnie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><span class="l">Stopnie</span><span class="s">Stopnie</span></a><a href="#samouczek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span class="l">Samouczek</span><span class="s">Nauka</span></a><a href="#statystyki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M10 19V5M15 19v-6M20 19V9"/></svg><span class="l">Statystyki</span><span class="s">Wyniki</span></a></nav>
 </div></header>
 <main class="wrap">
@@ -173,7 +173,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 <section class="quiz" id="v-stopnie" hidden><div class="card" id="q-fun"></div><p class="note">Słuch funkcyjny: kadencja ustawia tonację, potem słyszysz jeden dźwięk. Nie licz odległości od poprzedniego dźwięku, poczuj, gdzie ten dźwięk „siedzi” względem toniki i dokąd ciągnie. Po odpowiedzi odtwórz rozwiązanie do toniki.</p></section>
 <section id="v-samouczek" hidden class="doc"></section>
 <section id="v-statystyki" hidden></section>
-<p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b). Klawisze: cyfry wybierają odpowiedź, Enter przechodzi dalej, R odtwarza ponownie.</p>
+<p class="note">Notacja amerykańska dla dźwięków, akordów i tonacji: B to polskie h, B♭ to polskie b. B major to H-dur, B♭ major to B-dur. Klawisze: cyfry wybierają odpowiedź, Enter przechodzi dalej, R odtwarza ponownie.</p>
 </main>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-t"><div class="sheet-in">
 <div class="sheet-h"><h2 id="sheet-t">Ustawienia</h2><button class="ibtn" data-close aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -182,11 +182,11 @@ dialog.sheet::backdrop{background:var(--scrim)}
 <div class="sgrp"><span>Brzmienie</span><div class="chips" id="g-snd"></div></div>
 <div class="sgrp"><span>Zapis interwałów</span><div class="chips" id="g-nota"></div></div>
 <div class="sgrp"><span>Po dobrej odpowiedzi</span><div class="chips" id="g-auto"></div></div>
-<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6.2</span></p></section>
+<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Notacja amerykańska dla dźwięków, akordów i tonacji: B to polskie h, B♭ to polskie b. B major to H-dur, B♭ major to B-dur.</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6.4</span></p></section>
 </div></dialog>
 <script>
 {
-const VER='0.6.2';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
+const VER='0.6.4';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
 const $=s=>document.querySelector(s);
 const ICON='<svg class="ico" viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
 const L='CDEFGAB',BASE=[0,2,4,5,7,9,11],ACC={'-2':'♭♭','-1':'♭','0':'','1':'♯','2':'♯♯'};
@@ -204,7 +204,7 @@ const scale=(t,st)=>st.map((s,i)=>spell(t.l+i,pc(t)+s));
 const sig=k=>({s:k.sc.filter(n=>n.a>0).length,f:k.sc.filter(n=>n.a<0).length});
 const keyPool=(mode,ms,mf)=>(mode==='maj'?MAJ:MIN).filter(t=>{const g=sig(key(t,mode));return g.s<=+ms&&g.f<=+mf});
 const PLN=n=>{const b='cdefgah'[n.l];if(n.a>0)return b+'is'.repeat(n.a);if(n.a<0){const f={e:'es',a:'as',h:'b'}[b];return n.a===-1&&f?f:b+'es'.repeat(-n.a)}return b};
-const keyName=(t,mode)=>{const x=PLN(t);return mode==='maj'?x[0].toUpperCase()+x.slice(1)+'-dur':x+'-moll'};
+const keyName=(t,mode)=>nm(t)+(mode==='maj'?' major':' minor');
 const key=(tn,mode)=>{const t=parse(tn);return{t,mode,sc:scale(t,STEPS[mode]),hs:scale(t,STEPS.harm),label:keyName(t,mode)}};
 const TRI={'4,7':'','3,7':'m','3,6':'°','4,8':'+'},SEV={'4,7,11':'maj7','4,7,10':'7','3,7,10':'m7','3,6,10':'m7♭5','3,6,9':'°7','3,7,11':'m(maj7)','4,8,11':'+maj7'};
 const RSUF={'':'',m:'','°':'°','+':'+',maj7:'maj7','7':'7',m7:'7','m7♭5':'ø7','°7':'°7','m(maj7)':'(maj7)','+maj7':'+maj7'};
@@ -283,7 +283,7 @@ const uniq=a=>[...new Set(a)];
 function choices(cor,traps,rest){const o=[cor];for(const p of [...shuf(traps).slice(0,1),...shuf(rest),...shuf(traps)])if(o.length<4&&!o.includes(p))o.push(p);const s=shuf(o);return{opts:s,c:s.indexOf(cor)}}
 const near=n=>[N(n.l,n.a+1),N(n.l,n.a-1)].filter(x=>Math.abs(x.a)<=1);
 function gDia(){const c=C.dia,mode=c.mode,k=key(c.key==='rand'?pick(keyPool(mode,c.ms,c.mf)):c.key,mode),sc=k.sc,type=pick(c.types),sev=c.sev==='mix'?Math.random()<.5:c.sev==='4';
-const cs=sc.map((_,d)=>diaChord(sc,d,sev)),D=[0,1,2,3,4,5,6],ml=mode==='maj'?'dur':'moll';let q={ctx:`<span class="tag">${mode==='maj'?'dur':'moll'}</span>${sev?'czterodźwięki':'triady'}`};
+const cs=sc.map((_,d)=>diaChord(sc,d,sev)),D=[0,1,2,3,4,5,6],ml=mode==='maj'?'dur':'moll';let q={ctx:`<span class="tag">${mode==='maj'?'major':'minor'}</span>${sev?'czterodźwięki':'triady'}`};
 const fb=hi=>strip(sc,hi,cs)+`<details class="fbd"><summary>Pokaż na gryfie</summary>${fret(sc,hi)}</details>`;
 if(type==='degNote'){const d=wpick(D,d=>`${ROM[d]} stopień → dźwięk`),t=sc[d];Object.assign(q,{item:`${ROM[d]} stopień → dźwięk`,big:`${k.label}: jaki dźwięk leży na ${ROM[d]} stopniu?`,prompt:`${cap(dn(d,mode))}`,tip:'degNote',...choices(nm(t),[...enh(t),...near(t)].map(nm),sc.map(nm)),ex:()=>`<p>${ROM[d]} stopień ${k.label}, czyli ${dn(d,mode)}, to <b>${nm(t)}</b>${d?` (${DEG[d]} nad toniką)`:''}.</p>`+fb(d),pn:[t]})}
 else if(type==='noteDeg'){const d=wpick(D,d=>`Dźwięk → ${ROM[d]} stopień`),lab=i=>`${ROM[i]}<small>${dn(i,mode)}</small>`;Object.assign(q,{item:`Dźwięk → ${ROM[d]} stopień`,big:`${k.label}: którym stopniem jest dźwięk ${nm(sc[d])}?`,prompt:'',tip:'noteDeg',...choices(lab(d),[lab((d+1)%7),lab((d+6)%7)],D.map(lab)),ex:()=>`<p>${nm(sc[d])} to <b>${ROM[d]} stopień, ${dn(d,mode)}</b>${d?`. Leży ${DEG[d]} nad toniką`:''}.</p>`+fb(d),pn:[sc[d]]})}
@@ -348,9 +348,9 @@ const tipH=q=>q.tip&&TIPS[q.tip]?`<details class="tip"><summary>Jak myśleć szy
 const actPre=q=>q.ear?`<button class="btn wide" data-replay>${PLAY}Odtwórz<span class="kc">R</span></button>`:`<span class="msg">Wybierz odpowiedź</span>`;
 const plain=h=>{const t=document.createElement('div');t.innerHTML=h;t.querySelectorAll('svg,.k').forEach(x=>x.remove());t.querySelectorAll('small').forEach(x=>x.prepend(', '));return t.textContent.trim()};
 function ask(mod,auto){clearTimeout(AT);const q=Q[mod]=GEN[mod]();q.done=0;q.t0=performance.now();const el=$('#q-'+mod);
-el.innerHTML=`<div class="stage"><div class="ctx">${q.ctx}${trail(mod)}</div><h2 class="big">${q.big}</h2>${q.prompt?`<p class="prompt">${q.prompt}</p>`:''}${tipH(q)}<div class="fb" aria-live="polite"></div><div class="opts${q.many?' many':''}">${q.opts.map((o,i)=>`<button class="opt" data-a="${i}">${i<9?`<span class="k">${i+1}</span>`:''}${o}</button>`).join('')}</div><div class="act">${actPre(q)}</div></div>`;
+el.innerHTML=`<div class="stage"><div class="ctx">${q.ctx}</div><h2 class="big">${q.big}</h2>${q.prompt?`<p class="prompt">${q.prompt}</p>`:''}${tipH(q)}<div class="fb" aria-live="polite"></div><div class="opts${q.many?' many':''}">${q.opts.map((o,i)=>`<button class="opt" data-a="${i}">${i<9?`<span class="k">${i+1}</span>`:''}${o}</button>`).join('')}</div><div class="act">${actPre(q)}</div></div>`;
 if(q.ear&&auto){q.play();q.played=1;q.t0=performance.now()}}
-function answer(mod,i){const q=Q[mod];if(!q||q.done||i>=q.opts.length)return;q.done=1;const ok=i===q.c;record(mod,q.item,ok,performance.now()-q.t0);const tr=$(`#q-${mod} .trail`);if(tr)tr.outerHTML=trail(mod);
+function answer(mod,i){const q=Q[mod];if(!q||q.done||i>=q.opts.length)return;q.done=1;const ok=i===q.c;record(mod,q.item,ok,performance.now()-q.t0);
 document.querySelectorAll(`#q-${mod} .opt`).forEach((b,j)=>b.classList.add(j===q.c?'ok':j===i?'no':'dim'));{const tp=$(`#q-${mod} .tip`);if(tp)tp.open=false}
 const ans=q.ans||plain(q.opts[q.c]);
 $(`#q-${mod} .act`).innerHTML=`<span class="msg ${ok?'ok':'no'}" role="status"><b>${ok?'Dobrze':'Nie tym razem'}</b>${ok?ans:'Poprawnie: '+ans}</span>${q.play?`<button class="ibtn" data-replay aria-label="Odtwórz ponownie">${REPLAY}</button>`:''}<button class="btn" data-next="${mod}">Dalej<span class="kc">Enter</span></button>`;
@@ -360,17 +360,17 @@ if(KB)$(`#q-${mod} [data-next]`).focus({preventScroll:true});
 if(ok&&S.g.auto==='1'){AT=setTimeout(()=>{if(Q[mod]===q&&!q.hold&&VIEWS[cur()]===mod)ask(mod,1)},1200)}}
 
 /* ---------- ustawienia ---------- */
-const SET={dia:[{f:'mode',l:'Tryb',o:[['maj','dur'],['min','moll (naturalny)']]},{f:'key',l:'Tonacja',sel:1},{f:'ms',l:'Maks. krzyżyków',o:[0,1,2,3,4,5,6].map(n=>[String(n),n?n+'♯':'0'])},{f:'mf',l:'Maks. bemoli',o:[0,1,2,3,4,5,6].map(n=>[String(n),n?n+'♭':'0'])},{f:'types',l:'Pytania',m:1,o:[['degNote','stopień → dźwięk'],['noteDeg','dźwięk → stopień'],['degChord','stopień → akord'],['chordDeg','akord → stopień'],['func','funkcje T · S · D']]},{f:'sev',l:'Akordy',o:[['3','triady'],['4','czterodźwięki'],['mix','oba']]}],
+const SET={dia:[{f:'mode',l:'Tryb',o:[['maj','major'],['min','minor (naturalny)']]},{f:'key',l:'Tonacja',sel:1},{f:'ms',l:'Maks. krzyżyków',o:[0,1,2,3,4,5,6].map(n=>[String(n),n?n+'♯':'0'])},{f:'mf',l:'Maks. bemoli',o:[0,1,2,3,4,5,6].map(n=>[String(n),n?n+'♭':'0'])},{f:'types',l:'Pytania',m:1,o:[['degNote','stopień → dźwięk'],['noteDeg','dźwięk → stopień'],['degChord','stopień → akord'],['chordDeg','akord → stopień'],['func','funkcje T · S · D']]},{f:'sev',l:'Akordy',o:[['3','triady'],['4','czterodźwięki'],['mix','oba']]}],
 int:[{f:'dirs',l:'Kierunek',m:1,o:[['up','dźwięk w górę'],['down','dźwięk w dół'],['name','nazwij interwał']]},{f:'ext',l:'Zakres',o:[['0','małe, wielkie, czyste, tryton'],['1','+ 2zw, 5zw, 7zmn']]}],
-fun:[{f:'mode',l:'Tryb',o:[['maj','dur'],['min','moll']]},{f:'ctx',l:'Kontekst',o:[['cad','I–IV–V–I'],['iiVI','ii–V–I'],['vamp','vamp na tonice']]},{f:'kc',l:'Tonacja',o:[['each','zmieniaj co pytanie'],['keep','stała przez serię']]},{f:'set',l:'Stopnie',m:1,o:FD.map((d,i)=>[String(i),d[0]])}],
+fun:[{f:'mode',l:'Tryb',o:[['maj','major'],['min','minor']]},{f:'ctx',l:'Kontekst',o:[['cad','I–IV–V–I'],['iiVI','ii–V–I'],['vamp','vamp na tonice']]},{f:'kc',l:'Tonacja',o:[['each','zmieniaj co pytanie'],['keep','stała przez serię']]},{f:'set',l:'Stopnie',m:1,o:FD.map((d,i)=>[String(i),d[0]])}],
 ear:[{f:'modes',l:'Sposób',m:1,o:[['asc','wstępujące'],['desc','zstępujące'],['harm','harmoniczne']]},{f:'set',l:'Interwały',m:1,o:EAR.map(e=>[String(e[0]),e[1]])}]};
 function setUI(mod){$('#set-'+mod).innerHTML=SET[mod].map(g=>{if(g.sel){const ks=C.dia.mode==='maj'?MAJ:MIN;return `<label class="grp"><span>${g.l}</span><select data-cfg="dia.key"><option value="rand">losowa w limicie znaków (${keyPool(C.dia.mode,C.dia.ms,C.dia.mf).length})</option>${ks.map(k=>`<option value="${k}"${C.dia.key===k?' selected':''}>${key(k,C.dia.mode).label}</option>`).join('')}</select></label>`}
 return `<div class="grp"><span>${g.l}</span><div class="chips">${g.o.map(([v,t])=>`<button class="chip" aria-pressed="${g.m?C[mod][g.f].includes(v):C[mod][g.f]===v}" data-cfg="${mod}.${g.f}" data-v="${v}"${g.m?' data-m="1"':''}>${mod==='ear'&&g.f==='set'&&S.g.nota==='deg'?DEGS[v]:t}</button>`).join('')}</div></div>`}).join('')
 +(mod==='fun'?`<div class="grp"><span>Presety</span><div class="chips"><button class="chip" data-fpre="0,4,7">1 3 5</button><button class="chip" data-fpre="0,3,7">1 ♭3 5</button><button class="chip" data-fpre="scale">skala trybu</button><button class="chip" data-fpre="${FD.map((d,i)=>i)}">wszystkie 12</button></div></div>`:'')+(mod==='ear'?`<div class="grp"><span>Presety</span><div class="chips"><button class="chip" data-pre="3,4,5,7,12">start: ${S.g.nota==='deg'?'♭3 3 4 5 8':'3m 3w 4 5 8'}</button><button class="chip" data-pre="1,2,3,4,5,6,7">do kwinty</button><button class="chip" data-pre="${EAR.map(e=>e[0])}">wszystkie</button></div></div>`:'');
-const sm={dia:()=>{const n=C.dia.types.length;const lim=C.dia.ms==='6'&&C.dia.mf==='6'?'losowe tonacje':`do ${C.dia.ms}♯ i ${C.dia.mf}♭`;return `${C.dia.key==='rand'?lim:key(C.dia.key,C.dia.mode).label}, ${C.dia.mode==='maj'?'dur':'moll'}, ${n} ${pl(n,'typ pytań','typy pytań','typów pytań')}`},
+const sm={dia:()=>{const n=C.dia.types.length;const lim=C.dia.ms==='6'&&C.dia.mf==='6'?'losowe tonacje':`do ${C.dia.ms}♯ i ${C.dia.mf}♭`;return `${C.dia.key==='rand'?lim:key(C.dia.key,C.dia.mode).label}, ${C.dia.mode==='maj'?'major':'minor'}, ${n} ${pl(n,'typ pytań','typy pytań','typów pytań')}`},
 int:()=>{const n=C.int.dirs.length;return `${n} ${pl(n,'kierunek','kierunki','kierunków')}, ${C.int.ext==='1'?'rozszerzony':'podstawowy'} zakres`},
 ear:()=>{const n=C.ear.modes.length,m=C.ear.set.length;return `${n} ${pl(n,'sposób','sposoby','sposobów')}, ${m} ${pl(m,'interwał','interwały','interwałów')}`},
-fun:()=>{const n=C.fun.set.length;return `${C.fun.mode==='maj'?'dur':'moll'}, ${n} ${pl(n,'stopień','stopnie','stopni')}, ${C.fun.kc==='each'?'zmienna':'stała'} tonacja`}};{const e=$('#sum-'+mod);if(e)e.textContent=sm[mod]()}}
+fun:()=>{const n=C.fun.set.length;return `${C.fun.mode==='maj'?'major':'minor'}, ${n} ${pl(n,'stopień','stopnie','stopni')}, ${C.fun.kc==='each'?'zmienna':'stała'} tonacja`}};{const e=$('#sum-'+mod);if(e)e.textContent=sm[mod]()}}
 function setCfg(mod,f,v,multi){if(multi){const a=C[mod][f];const i=a.indexOf(v);if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(v)}else C[mod][f]=v;
 if(mod==='dia'&&f==='mode'&&!(v==='maj'?MAJ:MIN).includes(C.dia.key))C.dia.key='rand';save();setUI(mod);ask(mod)}
 

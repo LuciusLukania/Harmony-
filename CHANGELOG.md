@@ -2,6 +2,10 @@
 
 Numer wersji jest w jednym miejscu: stała `VER` w `index.html`. Service worker bierze go z adresu rejestracji, więc nowa wartość `VER` wymusza na telefonie pobranie nowej wersji.
 
+## 0.6.4 (2026-12-05)
+- Notacja US wszędzie: dźwięki, akordy i tonacje (B♭ major, F♯ minor; B to polskie h).
+- Usunięty ślad kropek z ostatnich odpowiedzi (był niezrozumiały; wynik jest w nagłówku).
+
 ## 0.6.2 (2026-12-05)
 - Usunięty pasek „progów” pod nagłówkiem.
 - Na telefonie karta pytania bez ramki: treść na pełnej szerokości, pasek z „Dalej” od krawędzi do krawędzi.
