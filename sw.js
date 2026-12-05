@@ -1,5 +1,5 @@
 // Harmony Lab — offline cache. Zmień VERSION przy każdej aktualizacji plików.
-const VERSION = 'hl-v4';
+const VERSION = 'hl-v5';
 const CORE = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
