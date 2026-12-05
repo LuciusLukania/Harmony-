@@ -48,7 +48,6 @@ nav a{flex:none;color:var(--top-mut);text-decoration:none;padding:12px 16px;bord
 nav a[aria-current=page]{color:var(--top-ink);border-color:var(--na,var(--nav-dia))}
 nav a[href='#interwaly']{--na:var(--nav-int)}nav a[href='#sluch']{--na:var(--nav-ear)}nav a[href='#stopnie']{--na:var(--nav-fun)}
 nav svg,nav .s{display:none}
-.frets{height:8px;background:repeating-linear-gradient(90deg,var(--fret) 0 2px,transparent 2px 72px),var(--top-2)}
 main{padding:24px 0 64px}
 section[hidden]{display:none}
 details.set{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
@@ -144,30 +143,29 @@ dialog.sheet::backdrop{background:var(--scrim)}
  dialog.sheet{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--r-card) var(--r-card) 0 0;inset:auto 0 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
 @media(max-width:600px){
- .brand{padding:8px 0;gap:12px}.brand h1{font-size:24px}.pill .dk{display:none}.pill{font-size:15px}.frets{height:4px}
- main{padding:8px 0 16px}
+ .brand{padding:8px 0;gap:12px}.brand h1{font-size:24px}.pill .dk{display:none}.pill{font-size:15px} main{padding:8px 0 16px}
  details.set{margin-bottom:8px}details.set summary{padding:8px 12px;font-size:14px}details.set summary span{font-size:13px}
  .chips{gap:4px}.chip{padding:8px;font-size:14px}.grp{grid-template-columns:1fr;gap:4px}
- .quiz .card{padding:16px 12px 12px;border-radius:12px}
+ .quiz .card{padding:12px 0 0;border:0;border-radius:0;background:none}
  .quiz .stage{min-height:calc(100dvh - 108px - var(--nav-h) - env(safe-area-inset-bottom))}
  .big{font-size:24px;margin:8px 0 4px}.tip{margin:0 0 12px}.prompt{font-size:15px;margin:0 0 16px}
  .opts{margin-top:auto;gap:8px}.opt{min-height:68px;font-size:22px;padding:4px}
  .opts.many{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.many .opt{min-height:64px;font-size:20px}
- .act{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:2;margin:12px -12px -12px;padding:8px 12px;height:72px;min-height:0;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+ .act{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:2;margin:12px -16px 0;padding:8px 16px;height:72px;min-height:0;background:var(--bg);border-top:1px solid var(--line)}
  .act .msg{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act .msg b{font-size:22px}
  .fb{margin:0 0 12px;padding:12px}.fb p{font-size:15px}
  .stage.done .opt.dim{display:none}.stage.done .opts.many{grid-template-columns:repeat(2,minmax(0,1fr))}
  .stage.done .tip{display:none}.stage.done .opts{order:4;margin:0 0 12px}.stage.done .fb{order:5}.stage.done .act{order:6;margin-top:auto}.stage.done .opt{min-height:56px}.strip{margin:8px 0}
- main>.note{display:none}
+ main>.note,.quiz>.note{display:none}
  .cell{padding:4px 2px}.cell b{font-size:15px}.cell span{font-size:10.5px}
  table{font-size:13px}th,td{padding:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-<div class="brand"><h1>Harmony Lab<small id="ver">0.6.1</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+<div class="brand"><h1>Harmony Lab<small id="ver">0.6.2</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
 <nav aria-label="Moduły"><a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/></svg><span class="l">Diatonika</span><span class="s">Diatonika</span></a><a href="#interwaly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8 15.5 16 8.5"/></svg><span class="l">Interwały</span><span class="s">Interwały</span></a><a href="#sluch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/></svg><span class="l">Słuch</span><span class="s">Słuch</span></a><a href="#stopnie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><span class="l">Stopnie</span><span class="s">Stopnie</span></a><a href="#samouczek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span class="l">Samouczek</span><span class="s">Nauka</span></a><a href="#statystyki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M10 19V5M15 19v-6M20 19V9"/></svg><span class="l">Statystyki</span><span class="s">Wyniki</span></a></nav>
-</div><div class="frets"></div></header>
+</div></header>
 <main class="wrap">
 <section class="quiz" id="v-trening"><div class="card" id="q-dia"></div></section>
 <section class="quiz" id="v-interwaly" hidden><div class="card" id="q-int"></div></section>
@@ -184,11 +182,11 @@ dialog.sheet::backdrop{background:var(--scrim)}
 <div class="sgrp"><span>Brzmienie</span><div class="chips" id="g-snd"></div></div>
 <div class="sgrp"><span>Zapis interwałów</span><div class="chips" id="g-nota"></div></div>
 <div class="sgrp"><span>Po dobrej odpowiedzi</span><div class="chips" id="g-auto"></div></div>
-<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6.1</span></p></section>
+<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6.2</span></p></section>
 </div></dialog>
 <script>
 {
-const VER='0.6.1';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
+const VER='0.6.2';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
 const $=s=>document.querySelector(s);
 const ICON='<svg class="ico" viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
 const L='CDEFGAB',BASE=[0,2,4,5,7,9,11],ACC={'-2':'♭♭','-1':'♭','0':'','1':'♯','2':'♯♯'};
