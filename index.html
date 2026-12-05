@@ -85,6 +85,7 @@ select{min-height:44px;border:1px solid var(--line);border-radius:var(--r-ctl);b
 .opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}.opt.ok .gl .t{fill:var(--ok);stroke:var(--ok)}
 .opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}.opt.no .gl .t{fill:var(--bad);stroke:var(--bad)}
 .opt.dim{opacity:.45}
+.row .fbd{margin:0}.row .fbd summary{margin:0;padding:0 4px}.row .fbd[open]{flex-basis:100%}
 .act{display:flex;gap:8px;align-items:center;margin-top:16px;min-height:56px}
 .act .msg{flex:1;font-size:15px;color:var(--mut);line-height:1.3}
 .act .msg b{display:block;font:400 24px/1.1 var(--font-display)}.act .msg.ok b{color:var(--ok)}.act .msg.no b{color:var(--bad)}
@@ -154,7 +155,9 @@ dialog.sheet::backdrop{background:var(--scrim)}
  .opts.many{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.many .opt{min-height:64px;font-size:20px}
  .act{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:2;margin:12px -12px -12px;padding:8px 12px;height:72px;min-height:0;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
  .act .msg{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act .msg b{font-size:22px}
- .fb{margin:0 0 12px;padding:12px}.fb p{font-size:15px}.strip{margin:8px 0}
+ .fb{margin:0 0 12px;padding:12px}.fb p{font-size:15px}
+ .stage.done .opt.dim{display:none}.stage.done .opts.many{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stage.done .tip{display:none}.stage.done .opts{order:4;margin:0 0 12px}.stage.done .fb{order:5}.stage.done .act{order:6;margin-top:auto}.stage.done .opt{min-height:56px}.strip{margin:8px 0}
  main>.note{display:none}
  .cell{padding:4px 2px}.cell b{font-size:15px}.cell span{font-size:10.5px}
  table{font-size:13px}th,td{padding:8px}
@@ -162,7 +165,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-<div class="brand"><h1>Harmony Lab<small id="ver">0.6</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+<div class="brand"><h1>Harmony Lab<small id="ver">0.6.1</small></h1><div class="pill" id="pill"></div><button class="gear" id="gear" aria-label="Ustawienia aplikacji" title="Ustawienia aplikacji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
 <nav aria-label="Moduły"><a href="#trening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="12" r="2.2" fill="currentColor"/><circle cx="15" cy="7" r="2.2" fill="currentColor"/></svg><span class="l">Diatonika</span><span class="s">Diatonika</span></a><a href="#interwaly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M8 15.5 16 8.5"/></svg><span class="l">Interwały</span><span class="s">Interwały</span></a><a href="#sluch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2l2-5 3 10 3-14 3 12 2-3h3"/></svg><span class="l">Słuch</span><span class="s">Słuch</span></a><a href="#stopnie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg><span class="l">Stopnie</span><span class="s">Stopnie</span></a><a href="#samouczek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span class="l">Samouczek</span><span class="s">Nauka</span></a><a href="#statystyki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M10 19V5M15 19v-6M20 19V9"/></svg><span class="l">Statystyki</span><span class="s">Wyniki</span></a></nav>
 </div><div class="frets"></div></header>
 <main class="wrap">
@@ -181,11 +184,11 @@ dialog.sheet::backdrop{background:var(--scrim)}
 <div class="sgrp"><span>Brzmienie</span><div class="chips" id="g-snd"></div></div>
 <div class="sgrp"><span>Zapis interwałów</span><div class="chips" id="g-nota"></div></div>
 <div class="sgrp"><span>Po dobrej odpowiedzi</span><div class="chips" id="g-auto"></div></div>
-<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6</span></p></section>
+<div class="sgrp"><span>Motyw</span><div class="chips" id="g-theme"></div></div><p class="note">Tonacje po polsku (H-dur, B-dur to tonacja B♭), dźwięki i akordy w zapisie jazzowym (B to h, B♭ to b).</p><p class="note">Harmony Lab, wersja <span class="vtxt">0.6.1</span></p></section>
 </div></dialog>
 <script>
 {
-const VER='0.6';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
+const VER='0.6.1';document.querySelectorAll('#ver,.vtxt').forEach(e=>e.textContent=VER);
 const $=s=>document.querySelector(s);
 const ICON='<svg class="ico" viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>';
 const L='CDEFGAB',BASE=[0,2,4,5,7,9,11],ACC={'-2':'♭♭','-1':'♭','0':'','1':'♯','2':'♯♯'};
@@ -353,8 +356,8 @@ function answer(mod,i){const q=Q[mod];if(!q||q.done||i>=q.opts.length)return;q.d
 document.querySelectorAll(`#q-${mod} .opt`).forEach((b,j)=>b.classList.add(j===q.c?'ok':j===i?'no':'dim'));{const tp=$(`#q-${mod} .tip`);if(tp)tp.open=false}
 const ans=q.ans||plain(q.opts[q.c]);
 $(`#q-${mod} .act`).innerHTML=`<span class="msg ${ok?'ok':'no'}" role="status"><b>${ok?'Dobrze':'Nie tym razem'}</b>${ok?ans:'Poprawnie: '+ans}</span>${q.play?`<button class="ibtn" data-replay aria-label="Odtwórz ponownie">${REPLAY}</button>`:''}<button class="btn" data-next="${mod}">Dalej<span class="kc">Enter</span></button>`;
-const plays=q.pc?`<div class="row">${pbtn(()=>playChord(q.pc.notes),'usłysz '+q.pc.sym)}</div>`:'';
-$(`#q-${mod} .fb`).innerHTML=`${q.ex(i)}${plays}`;
+const plays=q.pc?`<div class="row pl">${pbtn(()=>playChord(q.pc.notes),'usłysz '+q.pc.sym)}</div>`:'';
+const FBE=$(`#q-${mod} .fb`);FBE.innerHTML=`${q.ex(i)}${plays}`;{const dd=FBE.querySelector('.fbd'),rr=FBE.querySelector('.row.pl');if(dd&&rr)rr.append(dd)}$(`#q-${mod} .stage`).classList.add('done');
 if(KB)$(`#q-${mod} [data-next]`).focus({preventScroll:true});
 if(ok&&S.g.auto==='1'){AT=setTimeout(()=>{if(Q[mod]===q&&!q.hold&&VIEWS[cur()]===mod)ask(mod,1)},1200)}}
 

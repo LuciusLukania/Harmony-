@@ -2,6 +2,10 @@
 
 Numer wersji jest w jednym miejscu: stała `VER` w `index.html`. Service worker bierze go z adresu rejestracji, więc nowa wartość `VER` wymusza na telefonie pobranie nowej wersji.
 
+## 0.6.1 (2026-12-05)
+- Po odpowiedzi na telefonie zostają tylko twoja i poprawna odpowiedź, zaraz pod pytaniem; wyjaśnienie pod nimi. Nic nie chowa się pod paskiem z „Dalej”.
+- „Usłysz akord” i „Pokaż na gryfie” w jednym rzędzie.
+
 ## 0.6 (2026-12-05)
 - Jedne ustawienia: ikona suwaków otwiera panel z sekcjami „To ćwiczenie” i „Aplikacja”.
 - Wyjaśnienie pojawia się między pytaniem a odpowiedziami; auto-dalej domyślnie wyłączone.
